@@ -13,7 +13,12 @@ export class Cart {
   /** Add an item. Adding a SKU that is already in the cart increases its quantity. */
   addItem(item: CartItem): void {
     if (item.quantity <= 0) throw new Error("quantity must be positive");
-    this.items.push({ ...item });
+    const existing = this.items.find((i) => i.sku === item.sku);
+    if (existing) {
+      existing.quantity += item.quantity;
+    } else {
+      this.items.push({ ...item });
+    }
   }
 
   removeItem(sku: string): void {
@@ -35,7 +40,8 @@ export class Cart {
   /** Total after a percentage discount (0-100), rounded to the nearest cent. */
   totalCents(discountPercent = 0): number {
     if (discountPercent < 0 || discountPercent > 100) throw new Error("discount must be 0-100");
-    return this.subtotalCents() - discountPercent;
+    const subtotal = this.subtotalCents();
+    return Math.round(subtotal * (1 - discountPercent / 100));
   }
 
   summary(discountPercent = 0): string {

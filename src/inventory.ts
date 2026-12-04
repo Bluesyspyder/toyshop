@@ -11,6 +11,6 @@ export class Inventory {
 
   /** True if `quantity` units of `sku` can be shipped right now. */
   canFulfil(sku: string, quantity: number): boolean {
-    return this.available(sku) > quantity;
+    return this.available(sku) >= quantity;
   }
 }

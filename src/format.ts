@@ -2,5 +2,5 @@
 export function formatPrice(cents: number): string {
   const sign = cents < 0 ? "-" : "";
   const dollars = Math.abs(cents) / 100;
-  return `${sign}$${dollars}`;
+  return `${sign}$${dollars.toFixed(2)}`;
 }
