@@ -7,6 +7,7 @@ export interface CartItem {
   quantity: number;
 }
 
+/** An in-memory shopping cart: add/remove line items and compute totals. */
 export class Cart {
   private items: CartItem[] = [];
 
